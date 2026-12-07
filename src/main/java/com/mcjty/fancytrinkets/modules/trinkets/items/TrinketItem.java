@@ -4,10 +4,13 @@ import com.mcjty.fancytrinkets.FancyTrinkets;
 import com.mcjty.fancytrinkets.modules.trinkets.TrinketInstance;
 import mcjty.lib.items.BaseItem;
 import mcjty.lib.tooltips.ITooltipSettings;
+import mcjty.lib.varia.LevelTools;
 import mcjty.lib.varia.SafeClientTools;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -25,7 +28,9 @@ public class TrinketItem extends BaseItem implements ITooltipSettings {
     @Override
     public List<ItemStack> getItemsForTab() {
         List<ItemStack> list = new ArrayList<>();
-        for (TrinketInstance trinket : tid.getTrinkets(SafeClientTools.getClientWorld()).values()) {
+        // There is no client world on a dedicated server
+        Level level = FMLEnvironment.dist.isClient() ? SafeClientTools.getClientWorld() : LevelTools.getOverworld();
+        for (TrinketInstance trinket : tid.getTrinkets(level).values()) {
             ItemStack stack = new ItemStack(this);
             toNBT(stack, trinket);
             list.add(stack);
