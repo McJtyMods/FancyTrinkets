@@ -15,6 +15,7 @@ import io.netty.buffer.Unpooled;
 import mcjty.lib.container.GenericItemHandler;
 import mcjty.lib.typed.TypedMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +24,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -48,6 +50,7 @@ import java.util.function.Consumer;
 public final class PortTests {
     private static final Map<String, Consumer<GameTestHelper>> TESTS = Map.of(
             "legacy_data", PortTests::legacyData,
+            "dedicated_server_creative_tab", PortTests::dedicatedServerCreativeTab,
             "all_xp_recipes", PortTests::allXpRecipes,
             "curios_effects", PortTests::curiosEffects);
 
@@ -64,6 +67,28 @@ public final class PortTests {
         TESTS.forEach((name, test) -> event.registerTest(id(name), new FunctionGameTestInstance(
                 ResourceKey.create(Registries.TEST_FUNCTION, id(name)),
                 new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 100, 0, true))));
+    }
+
+    private static void dedicatedServerCreativeTab(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var tab = Registration.TAB.get();
+        var parameters = new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, level.registryAccess());
+        tab.buildContents(parameters);
+
+        var flightStar = new TrinketData(id("flight_star"), List.of());
+        helper.assertTrue(tab.getDisplayItems().stream().anyMatch(stack -> flightStar.equals(stack.get(TrinketsModule.TRINKET_DATA))),
+                "Creative tab includes the flight star from the supplied registries");
+
+        try {
+            tab.buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, RegistryAccess.EMPTY));
+            helper.assertTrue(tab.getDisplayItems().stream().anyMatch(stack -> stack.is(TrinketsModule.STAR.get())),
+                    "Creative tab includes the base star when trinket registries are unavailable");
+            helper.assertTrue(tab.getDisplayItems().stream().noneMatch(stack -> stack.has(TrinketsModule.TRINKET_DATA)),
+                    "Creative tab omits trinket variants when trinket registries are unavailable");
+        } finally {
+            tab.buildContents(parameters);
+        }
+        helper.succeed();
     }
 
     private static void legacyData(GameTestHelper helper) {
