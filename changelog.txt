@@ -1,3 +1,6 @@
+1.20-3.0.7:
+- Fixed a crash when another mod builds creative tabs during world startup or on a dedicated server.
+
 1.20-3.0.6:
 - Attributes now also support modded attributes
 
