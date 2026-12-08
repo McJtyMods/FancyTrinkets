@@ -66,7 +66,8 @@ public class Registration {
     public static Supplier<CreativeModeTab> TAB = TABS.register("fancytrinkets", () -> net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + MODID))
             .icon(() -> new ItemStack(TrinketsModule.GOLD_RING.get()))
-            .displayItems((featureFlags, output) -> {
+            .displayItems((parameters, output) -> {
+                TrinketsModule.populateCreativeTab(parameters.holders(), output);
                 FancyTrinkets.setup.populateTab(output);
             })
             .build());
