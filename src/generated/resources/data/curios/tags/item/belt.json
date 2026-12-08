@@ -1,9 +1,9 @@
 {
   "values": [
-    "fancytrinkets:blue_belt",
-    "fancytrinkets:heart",
     "fancytrinkets:star",
+    "fancytrinkets:heart",
     "fancytrinkets:feather",
-    "fancytrinkets:leather_belt"
+    "fancytrinkets:leather_belt",
+    "fancytrinkets:blue_belt"
   ]
 }

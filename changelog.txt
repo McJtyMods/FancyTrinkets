@@ -1,3 +1,6 @@
+26.1.2-4.5.0:
+- Port to Minecraft 26.1.2 with NeoForge.
+
 26.2-5.0.1:
 - Fixed a crash when another mod builds creative tabs during world startup or on a dedicated server.
 

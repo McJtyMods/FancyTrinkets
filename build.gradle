@@ -19,18 +19,20 @@ plugins {
 
 apply plugin: 'com.hypherionmc.modutils.modpublisher'
 
-def sharedTools = rootProject.file('gradletools.gradle')
-if (sharedTools.isFile()) {
-    apply from: sharedTools
-} else if (project.file('../gradletools.gradle').isFile()) {
-    apply from: '../gradletools.gradle'
-} else {
-    apply from: 'https://raw.githubusercontent.com/McJtyMods/MultiWorkspace/26.2_neo/gradletools.gradle'
-}
+def sharedTools = [
+        providers.gradleProperty('gradletools_path').map { file(it) }.orNull,
+        rootProject.file('gradletools.gradle'),
+        file('../Multi_neo/gradletools.gradle'),
+        file('../gradletools.gradle'),
+        file('gradletools.gradle')
+].find { it != null && it.isFile() }
+apply from: sharedTools ?: 'https://raw.githubusercontent.com/McJtyMods/MultiWorkspace/26.1.2_neo/gradletools.gradle'
 
 group = "com.github.mcjty"
 base { archivesName = 'fancytrinkets' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+// The shared JEI runtime requires NeoForge 26.1.2.99.
+neo_version = '26.1.2.99'
 
 repos()
 at()

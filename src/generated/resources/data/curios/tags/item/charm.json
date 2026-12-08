@@ -1,14 +1,14 @@
 {
   "values": [
-    "fancytrinkets:charm2",
-    "fancytrinkets:charm1",
-    "fancytrinkets:heart",
-    "fancytrinkets:blue_pearl",
-    "fancytrinkets:shiny_pearl",
     "fancytrinkets:star",
-    "fancytrinkets:black_pearl",
+    "fancytrinkets:heart",
     "fancytrinkets:feather",
+    "fancytrinkets:black_pearl",
+    "fancytrinkets:blue_pearl",
+    "fancytrinkets:yellow_pearl",
     "fancytrinkets:purple_pearl",
-    "fancytrinkets:yellow_pearl"
+    "fancytrinkets:shiny_pearl",
+    "fancytrinkets:charm1",
+    "fancytrinkets:charm2"
   ]
 }

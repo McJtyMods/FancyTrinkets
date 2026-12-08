@@ -8,7 +8,6 @@ import mcjty.lib.modules.IModule;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
@@ -51,17 +50,17 @@ public class LootModule implements IModule {
     public static final Supplier<MapCodec<? extends IGlobalLootModifier>> ESSENCE_LOOT_MODIFIER = LOOT_MODIFIER_SERIALIZERS.register("essence_loot", () -> EssenceLootModifier.CODEC);
     public static final Supplier<MapCodec<? extends IGlobalLootModifier>> TRINKET_LOOT_MODIFIER = LOOT_MODIFIER_SERIALIZERS.register("trinket_loot", () -> TrinketLootModifier.CODEC);
 
-    public static final EssenceGLM ZOMBIE_LOOT_MODIFIER = createGlm("zombie_essence", EntityTypes.ZOMBIE, 0.1f, 1, 2, .3f);
-    public static final EssenceGLM WITHER_SKELETON_LOOT_MODIFIER = createGlm("wither_skeleton_essence", EntityTypes.WITHER_SKELETON, 0.1f, 1, 2, .3f);
-    public static final EssenceGLM WITHER_LOOT_MODIFIER = createGlm("wither_essence", EntityTypes.WITHER, 1.0f, 1, 2, .3f);
-    public static final EssenceGLM SKELETON_LOOT_MODIFIER = createGlm("skeleton_essence", EntityTypes.SKELETON, 0.1f, 1, 2, .3f);
-    public static final EssenceGLM DRAGON_LOOT_MODIFIER = createGlm("dragon_essence", EntityTypes.ENDER_DRAGON, 1.0f, 4, 7, .3f);
-    public static final EssenceGLM ENDERMAN_LOOT_MODIFIER = createGlm("enderman_essence", EntityTypes.ENDERMAN, 0.1f, 1, 2, .3f);
-    public static final EssenceGLM GHAST_LOOT_MODIFIER = createGlm("ghast_essence", EntityTypes.GHAST, 0.4f, 1, 2, .3f);
-    public static final EssenceGLM SPIDER_LOOT_MODIFIER = createGlm("spider_essence", EntityTypes.SPIDER, 0.1f, 1, 1, .3f);
-    public static final EssenceGLM CHICKEN_LOOT_MODIFIER = createGlm("chicken_essence", EntityTypes.CHICKEN, 0.1f, 1, 1, .3f);
-    public static final EssenceGLM IRON_GOLEM_LOOT_MODIFIER = createGlm("iron_golem_essence", EntityTypes.IRON_GOLEM, 0.3f, 1, 2, .3f);
-    public static final EssenceGLM BLAZE_LOOT_MODIFIER = createGlm("blaze_essence", EntityTypes.BLAZE, 0.3f, 1, 2, .3f);
+    public static final EssenceGLM ZOMBIE_LOOT_MODIFIER = createGlm("zombie_essence", EntityType.ZOMBIE, 0.1f, 1, 2, .3f);
+    public static final EssenceGLM WITHER_SKELETON_LOOT_MODIFIER = createGlm("wither_skeleton_essence", EntityType.WITHER_SKELETON, 0.1f, 1, 2, .3f);
+    public static final EssenceGLM WITHER_LOOT_MODIFIER = createGlm("wither_essence", EntityType.WITHER, 1.0f, 1, 2, .3f);
+    public static final EssenceGLM SKELETON_LOOT_MODIFIER = createGlm("skeleton_essence", EntityType.SKELETON, 0.1f, 1, 2, .3f);
+    public static final EssenceGLM DRAGON_LOOT_MODIFIER = createGlm("dragon_essence", EntityType.ENDER_DRAGON, 1.0f, 4, 7, .3f);
+    public static final EssenceGLM ENDERMAN_LOOT_MODIFIER = createGlm("enderman_essence", EntityType.ENDERMAN, 0.1f, 1, 2, .3f);
+    public static final EssenceGLM GHAST_LOOT_MODIFIER = createGlm("ghast_essence", EntityType.GHAST, 0.4f, 1, 2, .3f);
+    public static final EssenceGLM SPIDER_LOOT_MODIFIER = createGlm("spider_essence", EntityType.SPIDER, 0.1f, 1, 1, .3f);
+    public static final EssenceGLM CHICKEN_LOOT_MODIFIER = createGlm("chicken_essence", EntityType.CHICKEN, 0.1f, 1, 1, .3f);
+    public static final EssenceGLM IRON_GOLEM_LOOT_MODIFIER = createGlm("iron_golem_essence", EntityType.IRON_GOLEM, 0.3f, 1, 2, .3f);
+    public static final EssenceGLM BLAZE_LOOT_MODIFIER = createGlm("blaze_essence", EntityType.BLAZE, 0.3f, 1, 2, .3f);
 
     public LootModule() {
     }
@@ -104,13 +103,13 @@ public class LootModule implements IModule {
         dataGen.add(
                 Dob.builder()
                         .glm("wither_trinket", () -> new TrinketLootModifier(new LootItemCondition[]{
-                                LootTableIdCondition.builder(EntityTypes.WITHER.getDefaultLootTable().orElseThrow().identifier()).build()
+                                LootTableIdCondition.builder(EntityType.WITHER.getDefaultLootTable().orElseThrow().identifier()).build()
                         }, IGlobalLootModifier.DEFAULT_PRIORITY, List.of(Identifier.fromNamespaceAndPath(FancyTrinkets.MODID, "regeneration_ring")), 0.5f, 1, 1, 0, 60, 70))
                         .glm("dragon_trinket", () -> new TrinketLootModifier(new LootItemCondition[]{
-                                LootTableIdCondition.builder(EntityTypes.ENDER_DRAGON.getDefaultLootTable().orElseThrow().identifier()).build()
+                                LootTableIdCondition.builder(EntityType.ENDER_DRAGON.getDefaultLootTable().orElseThrow().identifier()).build()
                         }, IGlobalLootModifier.DEFAULT_PRIORITY, List.of(Identifier.fromNamespaceAndPath(FancyTrinkets.MODID, "power_star")), 1.0f, 1, 1, 0, 90, 100))
                         .glm("enderman_trinket", () -> new TrinketLootModifier(new LootItemCondition[]{
-                                LootTableIdCondition.builder(EntityTypes.ENDERMAN.getDefaultLootTable().orElseThrow().identifier()).build()
+                                LootTableIdCondition.builder(EntityType.ENDERMAN.getDefaultLootTable().orElseThrow().identifier()).build()
                         }, IGlobalLootModifier.DEFAULT_PRIORITY, List.of(Identifier.fromNamespaceAndPath(FancyTrinkets.MODID, "warp_pearl")), 0.02f, 1, 1, 0, 90, 100))
         );
 

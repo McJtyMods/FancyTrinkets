@@ -53,7 +53,7 @@ public final class ClientPortSmoke implements IModPlugin {
         var mc = Minecraft.getInstance();
         var server = mc.getSingleplayerServer();
         if (mc.level == null || mc.player == null || server == null) return;
-        if (ticks == 0 && mc.gui.screen() != null) return;
+        if (ticks == 0 && mc.screen != null) return;
         if (!pending.isDone()) return;
         pending.join();
         int tick = ticks++;
@@ -97,12 +97,12 @@ public final class ClientPortSmoke implements IModPlugin {
             }, server);
         }
         if (tick == 120) {
-            if (!(mc.gui.screen() instanceof GuiExperienceCrafter gui)) throw new AssertionError("Crafter editor did not open");
+            if (!(mc.screen instanceof GuiExperienceCrafter gui)) throw new AssertionError("Crafter editor did not open");
             screenshot(mc, "fancytrinkets-crafter-preview.png");
             click(gui, "fillxp");
         }
         if (tick == 160) {
-            var gui = (GuiExperienceCrafter) mc.gui.screen();
+            var gui = (GuiExperienceCrafter) mc.screen;
             if (((ExperienceCrafterBE) gui.getBE()).getExperience() <= 0) throw new AssertionError("Fill XP did not sync");
             click(gui, "craft");
         }
@@ -139,7 +139,7 @@ public final class ClientPortSmoke implements IModPlugin {
     }
 
     private static void screenshot(Minecraft mc, String name) {
-        net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, mc.gameRenderer.mainRenderTarget(), 1,
+        net.minecraft.client.Screenshot.grab(mc.gameDirectory, name, mc.getMainRenderTarget(), 1,
                 message -> System.out.println(message.getString()));
     }
 }
