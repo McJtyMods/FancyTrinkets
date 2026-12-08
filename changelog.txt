@@ -1,3 +1,6 @@
+26.3-6.0.1:
+- Fixed a crash when another mod builds creative tabs during world startup or on a dedicated server.
+
 26.3-6.0.0:
 - Port to Minecraft 26.3 with NeoForge and McJtyLib 11.
 - Use the shared MultiWorkspace 26.3 build tools.

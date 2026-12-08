@@ -74,7 +74,8 @@ public class Registration {
             .title(Component.translatable("itemGroup." + MODID))
             .icon(() -> new ItemStack(TrinketsModule.GOLD_RING.get()))
             .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
-            .displayItems((featureFlags, output) -> {
+            .displayItems((parameters, output) -> {
+                TrinketsModule.populateCreativeTab(parameters.holders(), output);
                 FancyTrinkets.setup.populateTab(output);
             })
             .build());
