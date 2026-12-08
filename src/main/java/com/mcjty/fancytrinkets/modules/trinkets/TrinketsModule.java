@@ -15,12 +15,15 @@ import mcjty.lib.datagen.DataGen;
 import mcjty.lib.datagen.Dob;
 import mcjty.lib.modules.IModule;
 import mcjty.lib.varia.Tools;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -40,18 +43,20 @@ import top.theillusivec4.curios.api.CuriosTags;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 import static com.mcjty.fancytrinkets.FancyTrinkets.MODID;
-import static com.mcjty.fancytrinkets.FancyTrinkets.tab;
 import static com.mcjty.fancytrinkets.setup.Registration.COMPONENTS;
 import static mcjty.lib.datagen.Dob.has;
 
 public class TrinketsModule implements IModule {
 
-    public static final Map<ResourceLocation, TrinketInfo> TRINKET_ITEMS = new HashMap<>();
+    private static final ResourceLocation STANDARD_TRINKET_SET = ResourceLocation.fromNamespaceAndPath(MODID, "standard");
+    public static final Map<ResourceLocation, TrinketInfo> TRINKET_ITEMS = new LinkedHashMap<>();
 
     public static final DeferredItem<TrinketItem> GOLD_RING = trinket("gold_ring", "item/gold_ring", "Base golden ring item", CuriosTags.RING);
     public static final DeferredItem<TrinketItem> GOLD_RING_BLUE = trinket("gold_ring_blue", "item/gold_ring_blue", "Base golden ring item", CuriosTags.RING);
@@ -101,7 +106,7 @@ public class TrinketsModule implements IModule {
     }
 
     public static DeferredItem<TrinketItem> trinket(String id, String texture, String description, TagKey... tags) {
-        DeferredItem<TrinketItem> object = Registration.ITEMS.register(id, tab(TrinketItem::new));
+        DeferredItem<TrinketItem> object = Registration.ITEMS.register(id, TrinketItem::new);
         TRINKET_ITEMS.put(object.getId(), new TrinketInfo(ResourceLocation.fromNamespaceAndPath(MODID, id), texture, description, object, tags));
         return object;
     }
@@ -114,9 +119,37 @@ public class TrinketsModule implements IModule {
         registerTrinkets(event.getServer().overworld());
     }
 
+    public static void populateCreativeTab(HolderLookup.Provider registries, CreativeModeTab.Output output) {
+        Map<ResourceLocation, List<ItemStack>> variants = new HashMap<>();
+        var definitions = registries.lookup(CustomRegistries.TRINKET_REGISTRY_KEY).orElse(null);
+        var standard = registries.lookup(CustomRegistries.TRINKET_SET_REGISTRY_KEY)
+                .flatMap(sets -> sets.get(ResourceKey.create(CustomRegistries.TRINKET_SET_REGISTRY_KEY, STANDARD_TRINKET_SET)))
+                .map(Holder.Reference::value)
+                .orElse(null);
+        if (definitions != null && standard != null) {
+            for (ResourceLocation trinket : new LinkedHashSet<>(standard.trinkets())) {
+                var description = definitions.get(ResourceKey.create(CustomRegistries.TRINKET_REGISTRY_KEY, trinket))
+                        .map(Holder.Reference::value)
+                        .orElse(null);
+                if (description != null && TRINKET_ITEMS.containsKey(description.item())) {
+                    variants.computeIfAbsent(description.item(), item -> new ArrayList<>())
+                            .add(TrinketItem.createTrinketStack(description, trinket));
+                }
+            }
+        }
+        TRINKET_ITEMS.forEach((id, info) -> {
+            var stacks = variants.get(id);
+            if (stacks == null) {
+                output.accept(info.item().get());
+            } else {
+                stacks.forEach(output::accept);
+            }
+        });
+    }
+
     public static void registerTrinkets(Level level) {
         Registry<TrinketDescription> registry = Tools.getRegistryAccess(level).registryOrThrow(CustomRegistries.TRINKET_REGISTRY_KEY);
-        for (ResourceLocation trinket : Tools.getRegistryAccess(level).registryOrThrow(CustomRegistries.TRINKET_SET_REGISTRY_KEY).get(ResourceLocation.fromNamespaceAndPath(MODID, "standard")).trinkets()) {
+        for (ResourceLocation trinket : Tools.getRegistryAccess(level).registryOrThrow(CustomRegistries.TRINKET_SET_REGISTRY_KEY).get(STANDARD_TRINKET_SET).trinkets()) {
             TrinketDescription description = registry.get(trinket);
             ResourceLocation itemId = description.item();
             Item item = Tools.getItem(itemId);
@@ -160,7 +193,7 @@ public class TrinketsModule implements IModule {
                         .holderLookup("trinketsets", lookupProvider)
                         .codecObjectSupplier("trinketsets", () -> {
                             List<ResourceLocation> trinkets = new ArrayList<>(DefaultTrinkets.DEFAULT_TRINKETS.keySet());
-                            return Map.of(ResourceLocation.fromNamespaceAndPath(FancyTrinkets.MODID, "standard"), new TrinketSet(trinkets));
+                            return Map.of(STANDARD_TRINKET_SET, new TrinketSet(trinkets));
                         })
         );
 
