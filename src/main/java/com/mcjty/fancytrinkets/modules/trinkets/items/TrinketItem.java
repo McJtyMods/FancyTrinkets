@@ -113,17 +113,6 @@ public class TrinketItem extends BaseItem implements ITooltipSettings, ITrinketI
     }
 
     @Override
-    public List<ItemStack> getItemsForTab() {
-        List<ItemStack> list = new ArrayList<>();
-        for (TrinketInstance trinket : getTrinkets(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.CLIENT ? SafeClientTools.getClientWorld() : null).values()) {
-            ItemStack stack = new ItemStack(this);
-            stack.set(TrinketsModule.TRINKET_DATA.get(), new TrinketData(trinket.id(), Collections.emptyList()));
-            list.add(stack);
-        }
-        return list;
-    }
-
-    @Override
     public void addEffects(ItemStack stack, List<Identifier> effects) {
         TrinketData data = stack.getOrDefault(TrinketsModule.TRINKET_DATA.get(), TrinketData.DEFAULT);
         data = data.withEffects(effects);
