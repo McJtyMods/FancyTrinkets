@@ -23,12 +23,13 @@ def localGradleTools = [
         file('../Multi_fabric/gradletools.gradle'),
         file('gradletools.gradle')
 ].find { it != null && it.isFile() }
-apply from: localGradleTools ?: 'https://raw.githubusercontent.com/McJtyMods/MultiWorkSpace/26.2_fabric/gradletools.gradle'
+apply from: localGradleTools ?: 'https://raw.githubusercontent.com/McJtyMods/MultiWorkSpace/26.1.2_fabric/gradletools.gradle'
 
 group = 'com.github.mcjty'
 base { archivesName = 'fancytrinkets-fabric' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 repos()
+access()
 jars()
 
 sourceSets.main.resources {
@@ -93,7 +94,10 @@ if (project.hasProperty('portTests')) {
         def metadata = file("${destinationDir}/fabric.mod.json")
         def json = new groovy.json.JsonSlurper().parse(metadata)
         json.entrypoints['fabric-gametest'] = ['com.mcjty.fancytrinkets.PortTests']
-        if (project.hasProperty('clientSmoke')) json.entrypoints.client.add('com.mcjty.fancytrinkets.ClientPortSmoke')
+        if (project.hasProperty('clientSmoke')) {
+            json.entrypoints.client.add('com.mcjty.fancytrinkets.ClientPortSmoke')
+            json.entrypoints.jei_mod_plugin.add('com.mcjty.fancytrinkets.ClientPortSmoke')
+        }
         metadata.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
     }
 }

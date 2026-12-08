@@ -1,3 +1,6 @@
+26.1.2-4.5.0-fabric:
+- Port to Minecraft 26.1.2 with Fabric.
+
 26.2-5.0.1-fabric:
 - Fixed missing trinket variants when creative tabs are built early during server startup.
 

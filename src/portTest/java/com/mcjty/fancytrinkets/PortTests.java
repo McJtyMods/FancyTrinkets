@@ -23,6 +23,8 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -228,8 +230,8 @@ public final class PortTests {
     public void lootDrops(GameTestHelper helper) {
         var world = helper.getLevel();
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
-        var entity = net.minecraft.world.entity.EntityTypes.WITHER.create(world, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
-        var table = world.getServer().reloadableRegistries().getLootTable(net.minecraft.world.entity.EntityTypes.WITHER.getDefaultLootTable().orElseThrow());
+        var entity = EntityType.WITHER.create(world, EntitySpawnReason.COMMAND);
+        var table = world.getServer().reloadableRegistries().getLootTable(EntityType.WITHER.getDefaultLootTable().orElseThrow());
         var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(world)
                 .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, entity)
                 .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.ZERO)

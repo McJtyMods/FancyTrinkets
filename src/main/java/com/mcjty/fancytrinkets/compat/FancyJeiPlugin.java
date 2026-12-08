@@ -8,7 +8,6 @@ import com.mcjty.fancytrinkets.modules.xpcrafter.recipe.XpRecipe;
 import mcjty.lib.container.GenericContainer;
 
 import mezz.jei.api.IModPlugin;
-import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.recipe.types.IRecipeType;
@@ -19,7 +18,6 @@ import mcjty.lib.setup.DeferredItem;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
-@JeiPlugin
 @ParametersAreNonnullByDefault
 public class FancyJeiPlugin implements IModPlugin {
 

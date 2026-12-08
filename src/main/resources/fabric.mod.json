@@ -18,21 +18,25 @@
     ],
     "fabric-datagen": [
       "com.mcjty.fancytrinkets.datagen.TrinketsDataGenerator"
+    ],
+    "jei_mod_plugin": [
+      "com.mcjty.fancytrinkets.compat.FancyJeiPlugin"
     ]
   },
   "depends": {
-    "mcjtylib": ">=26.2-10.0.0-fabric.3",
+    "mcjtylib": ">=26.1.2-10.0.3-fabric",
     "fabricloader": ">=0.19.3",
-    "minecraft": "26.2",
+    "minecraft": "=26.1.2",
     "java": ">=25",
-    "fabric-api": ">=0.155.2+26.2",
-    "forgeconfigapiport": ">=26.2.1",
-    "trinkets_updated": ">=4.1.0-rc.1+26.2"
+    "fabric-api": ">=0.155.3+26.1.2",
+    "forgeconfigapiport": ">=26.1.5",
+    "trinkets_updated": ">=4.0.1+26.1"
   },
   "suggests": {
     "theoneprobe": "*",
     "jei": "*"
   },
+  "accessWidener": "fancytrinkets.accesswidener",
   "mixins": [
     "fancytrinkets.mixins.json"
   ]

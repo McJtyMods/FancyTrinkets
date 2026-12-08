@@ -1,22 +1,20 @@
-FancyTrinkets for Fabric 26.2
+FancyTrinkets for Fabric 26.1.2
 ===========================
 
 Configurable rings, belts, charms and other magical equipment, using
-[Trinkets Updated](https://modrinth.com/mod/trinkets-updated) 4.1.0-rc.1+26.2.
+[Trinkets Updated](https://modrinth.com/mod/trinkets-updated) 4.0.1+26.1.
 Requires Fabric API, Forge Config API Port and McJtyLib for Fabric. The One Probe
 and JEI integrations use their Fabric releases.
 
 Use Java 25 and the Gradle 9.5.1 wrapper. The sibling `Multi_fabric` workspace
-includes this checkout automatically. Both standalone and workspace builds
-apply the shared `gradletools.gradle` directly from the remote `26.2_fabric` branch.
-
-When using the current sibling McJtyLib source, set `BUILD_NUMBER=3` so its
-development version satisfies the shared minimum dependency version.
+includes this checkout automatically. Standalone builds use the sibling
+`gradletools.gradle` when available and fall back to the remote `26.1.2_fabric`
+branch.
 
 From `Multi_fabric`:
 
 ```
-./gradlew :FancyTrinkets:build :SignTastic:build :workspace:classes
+./gradlew :FancyTrinkets:build
 ./gradlew -PportTests :FancyTrinkets:runGameTestServer
 ./gradlew -Penable_individual_runs :FancyTrinkets:runDatagen
 ```
