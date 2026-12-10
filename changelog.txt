@@ -1,3 +1,6 @@
+26.2-5.0.2-fabric:
+- Added Experience Crafter recipes and recipe transfer to Reliable Recipe Viewer
+
 26.2-5.0.1-fabric:
 - Fixed missing trinket variants when creative tabs are built early during server startup.
 
