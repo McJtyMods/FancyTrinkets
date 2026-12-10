@@ -38,8 +38,9 @@ sourceSets.main.resources {
 mc()
 config()
 jei()
+rrv()
 top()
-mcjtylib()
+mcjtylib(mcjtylib_rrv_version)
 trinkets()
 loom {
     runs {

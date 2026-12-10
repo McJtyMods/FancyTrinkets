@@ -7,6 +7,7 @@ import com.mcjty.fancytrinkets.modules.xpcrafter.XpCrafterModule;
 import com.mcjty.fancytrinkets.setup.*;
 import mcjty.lib.modules.Modules;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.world.item.Item;
 import java.util.function.Supplier;
 public class FancyTrinkets implements ModInitializer {
@@ -23,6 +24,7 @@ public class FancyTrinkets implements ModInitializer {
         modules.register(new XpCrafterModule());
         modules.register(new LootModule());
         Registration.register();
+        RecipeSynchronization.synchronizeRecipeSerializer(XpCrafterModule.XP_RECIPE_SERIALIZER.get());
         setup.init();
         modules.init();
         setup.registerBlockCapabilities(Registration.RBLOCKS);
