@@ -10,6 +10,7 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
+    "rrv_client": ["com.mcjty.fancytrinkets.compat.rrv.FancyTrinketsRrvPlugin"],
     "main": [
       "com.mcjty.fancytrinkets.FancyTrinkets"
     ],
@@ -21,7 +22,7 @@
     ]
   },
   "depends": {
-    "mcjtylib": ">=26.3-11.0.0-fabric",
+    "mcjtylib": ">=26.3-11.0.7-fabric",
     "fabricloader": ">=0.19.5",
     "minecraft": "26.3",
     "java": ">=25",
@@ -31,7 +32,8 @@
   },
   "suggests": {
     "theoneprobe": ">=26.3-16.0.0-fabric",
-    "jei": "*"
+    "jei": "*",
+    "rrv": ">=9.0.3 <10.0.0"
   },
   "mixins": [
     "fancytrinkets.mixins.json"
