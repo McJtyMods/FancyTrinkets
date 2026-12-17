@@ -27,7 +27,7 @@ if (rootProject != project && sharedTools.isFile()) {
     apply from: 'https://raw.githubusercontent.com/McJtyMods/MultiWorkspace/26.3_neo/gradletools.gradle'
 }
 // Maven build suffix only; keep the mod dependency requirement at 26.3-11.0.0.
-ext.mcjtylib_version = '26.3-11.0.0.3'
+ext.mcjtylib_version = '26.3-11.0.1.4'
 
 group = "com.github.mcjty"
 base { archivesName = 'fancytrinkets' }
