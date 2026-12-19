@@ -6,14 +6,14 @@ Configurable rings, belts, charms and other magical equipment, using
 Requires Fabric API, Forge Config API Port and McJtyLib for Fabric. The One Probe
 and JEI integrations use their Fabric releases.
 
-Use Java 25 and the Gradle 9.5.1 wrapper. The sibling `Multi_fabric` workspace
+Use Java 25 and the Gradle 9.5.1 wrapper. The parent workspace
 includes this checkout automatically. Both standalone and workspace builds
-apply the shared `gradletools.gradle` directly from the remote `26.2_fabric` branch.
+apply the shared `gradletools.gradle` from the workspace when available, with the remote `26.2_fabric` branch as a fallback.
 
 When using the current sibling McJtyLib source, set `BUILD_NUMBER=3` so its
 development version satisfies the shared minimum dependency version.
 
-From `Multi_fabric`:
+From the workspace root:
 
 ```
 ./gradlew :FancyTrinkets:build :SignTastic:build :workspace:classes
