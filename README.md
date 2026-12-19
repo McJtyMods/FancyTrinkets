@@ -9,7 +9,7 @@ The One Probe 16.0.0 and JEI integrations use their Fabric 26.3 releases.
 
 Use Java 25 and the Gradle 9.6.0 wrapper. Build with `./gradlew build` and install
 `build/libs/fancytrinkets-fabric-26.3-6.0.0-fabric.jar` with its dependencies.
-The sibling `Multi_fabric` workspace
+The parent workspace
 includes this checkout automatically and supplies `gradletools.gradle`.
 A standalone checkout uses the published shared script from the `26.3_fabric`
 branch. No project-local script is needed.
@@ -26,7 +26,7 @@ provides equipment slots and equip/tick/unequip callbacks. Existing trinket
 components, XP recipes, slot definitions, player effects, and saved crafter XP
 are retained. Key mappings use Minecraft 26.3's SDL input API.
 
-From `Multi_fabric`:
+From the workspace root:
 
 ```
 ./gradlew :FancyTrinkets:build :SignTastic:build :workspace:classes
